@@ -55,7 +55,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Transactional(readOnly = true)
-    @Cacheable(value = "users", key="#id")
+    @Cacheable( value = "users", key="#id")
     @Override
     public UserResponseDto getById(UUID id) {
         return userMapper.toResponseDto(userRepository.findById(id)

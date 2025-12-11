@@ -40,9 +40,10 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.PUT,"/api/cards/{id}").authenticated()
                         .requestMatchers(HttpMethod.DELETE,"/api/cards/{id}").authenticated()
 
-                        .requestMatchers("/api/cards/**").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.GET,"/api/users").hasRole("ADMIN")
-                        .requestMatchers("/api/users/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.GET,"/api/cards").hasAuthority("ADMIN")
+                        .requestMatchers("/api/cards/**").hasAuthority("ADMIN")
+                        .requestMatchers(HttpMethod.GET,"/api/users").hasAuthority("ADMIN")
+                        .requestMatchers("/api/users/**").hasAuthority("ADMIN")
 
                         .anyRequest().authenticated()
                 )

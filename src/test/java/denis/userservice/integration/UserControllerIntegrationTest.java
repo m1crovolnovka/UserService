@@ -87,7 +87,7 @@ public class UserControllerIntegrationTest {
 
     @Test
     void createUser_shouldReturnCreatedUserAnd201() throws Exception {
-        UserRequestDto requestDto = new UserRequestDto("John", "Garik",LocalDate.of(2000,12,26),"john.doe@example.com");
+        UserRequestDto requestDto = new UserRequestDto(UUID.randomUUID(),"John", "Garik",LocalDate.of(2000,12,26),"john.doe@example.com");
 
         MvcResult result = mockMvc.perform(post("/api/users")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -104,7 +104,7 @@ public class UserControllerIntegrationTest {
 
     @Test
     void createUser_shouldReturn400OnValidationFailure() throws Exception {
-        UserRequestDto invalidDto = new UserRequestDto("J","Doe",LocalDate.of(2000,12,26),"validemail.com");
+        UserRequestDto invalidDto = new UserRequestDto(UUID.randomUUID(),"J","Doe",LocalDate.of(2000,12,26),"validemail.com");
         mockMvc.perform(post("/api/users")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(invalidDto)))
@@ -131,7 +131,7 @@ public class UserControllerIntegrationTest {
     @Test
     void updateUser_shouldUpdateUserAndReturn200() throws Exception {
         User savedUser = userRepository.save(buildUserEntity("OldName", "old@example.com", true));
-        UserRequestDto updateDto = new UserRequestDto("NewName", "NewSurname",LocalDate.of(2000,12,26),"new@example.com");
+        UserRequestDto updateDto = new UserRequestDto(UUID.randomUUID(),"NewName", "NewSurname",LocalDate.of(2000,12,26),"new@example.com");
         mockMvc.perform(put("/api/users/{id}", savedUser.getId())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(updateDto)))

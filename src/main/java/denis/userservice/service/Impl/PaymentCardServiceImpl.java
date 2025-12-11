@@ -34,7 +34,7 @@ public class PaymentCardServiceImpl implements PaymentCardService {
 
 
     @Transactional
-    @CachePut(key = "#result.id")
+    @CachePut(value = "cards", key = "#result.id")
     @CacheEvict(cacheNames = "users", key = "#result.userId")
     @Override
     public PaymentCardResponseDto create(PaymentCardRequestDto dto) {
@@ -57,8 +57,8 @@ public class PaymentCardServiceImpl implements PaymentCardService {
     @Override
     public Page<PaymentCardResponseDto> getAll(String cardNumber, String holderName, Pageable pageable) {
         Specification<PaymentCard> spec = Specification.unrestricted();
-        spec = cardSpecifications(spec, cardNumber, "cardNumber");
-        spec = cardSpecifications(spec, holderName, "cardHolderName");
+        spec = cardSpecifications(spec, cardNumber, "number");
+        spec = cardSpecifications(spec, holderName, "holder");
         Page<PaymentCard> cards = cardRepository.findAll(spec, pageable);
         return new PageImpl<>(
                 cards.get().map(cardMapper::toResponseDto).toList(),
