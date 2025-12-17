@@ -19,6 +19,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -136,7 +137,7 @@ public class PaymentCardServiceImplTest {
         Pageable pageable = PageRequest.of(0, 10);
         Page<PaymentCard> page = new PageImpl<>(cards, pageable, cards.size());
 
-        when(cardRepository.findAll(pageable)).thenReturn(page);
+        when(cardRepository.findAll(any(Specification.class), eq(pageable))).thenReturn(page);
         when(cardMapper.toResponseDto(card1)).thenReturn(new PaymentCardResponseDto(card1.getId(), user.getId(), card1.getNumber(), null, null, true));
         when(cardMapper.toResponseDto(card2)).thenReturn(new PaymentCardResponseDto(card2.getId(),user.getId(), card2.getNumber(), null, null, true));
 
@@ -186,6 +187,7 @@ public class PaymentCardServiceImplTest {
 
     @Test
     void testActivateAndDeactivate() {
+        when(cardRepository.findById(card.getId())).thenReturn(Optional.of(card));
         doNothing().when(cardRepository).activate(card.getId());
         doNothing().when(cardRepository).deactivate(card.getId());
 
@@ -198,6 +200,7 @@ public class PaymentCardServiceImplTest {
 
     @Test
     void testDelete() {
+        when(cardRepository.findById(card.getId())).thenReturn(Optional.of(card));
         doNothing().when(cardRepository).deleteById(card.getId());
 
         cardService.delete(card.getId());

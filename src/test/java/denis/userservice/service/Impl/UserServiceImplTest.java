@@ -57,14 +57,14 @@ public class UserServiceImplTest {
 
     @Test
     void testCreate() {
-        when(userMapper.toEntity(requestDto)).thenReturn(user);
-        when(userRepository.save(user)).thenReturn(user);
-        when(userMapper.toResponseDto(user)).thenReturn(responseDto);
-
+        when(userRepository.existsById(requestDto.userId())).thenReturn(false);
+        when(userRepository.save(any(User.class))).thenAnswer(invocation -> {
+            return invocation.getArgument(0);
+        });
+        when(userMapper.toResponseDto(any(User.class))).thenReturn(responseDto);
         UserResponseDto result = userService.create(requestDto);
-
         assertEquals(responseDto, result);
-        verify(userRepository, times(1)).save(user);
+        verify(userRepository, times(1)).save(any(User.class));
     }
 
     @Test
