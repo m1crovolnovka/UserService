@@ -2,7 +2,6 @@ package denis.userservice.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
-
 import java.time.LocalDate;
 import java.util.UUID;
 
@@ -13,7 +12,7 @@ import java.util.UUID;
 @RequiredArgsConstructor
 @Builder
 @AllArgsConstructor
-public class PaymentCard extends Auditable{
+public class PaymentCard extends Auditable  {
     @Id
     @GeneratedValue
     private UUID id;

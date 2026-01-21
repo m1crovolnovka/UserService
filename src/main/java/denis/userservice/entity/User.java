@@ -4,6 +4,7 @@ package denis.userservice.entity;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
@@ -15,9 +16,8 @@ import java.util.UUID;
 @Builder
 @Getter
 @Setter
-public class User extends Auditable{
+public class User extends Auditable  {
     @Id
-    @GeneratedValue
     private UUID id;
     private String name;
     private String surname;
