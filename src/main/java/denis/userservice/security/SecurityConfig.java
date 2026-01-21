@@ -3,6 +3,7 @@ package denis.userservice.security;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
@@ -12,6 +13,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 
 @Configuration
 @EnableWebSecurity
+@EnableMethodSecurity
 public class SecurityConfig {
 
 
@@ -30,20 +32,8 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.POST,"/api/users").permitAll()
                         .requestMatchers("/actuator/health/**").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/users/{id}").authenticated()
-                        .requestMatchers(HttpMethod.PUT, "/api/users/{id}").authenticated()
-                        .requestMatchers(HttpMethod.DELETE, "/api/users/{id}").authenticated()
-
-                        .requestMatchers(HttpMethod.POST,"/api/cards").authenticated()
-                        .requestMatchers(HttpMethod.GET,"/api/cards/{id}").authenticated()
-                        .requestMatchers(HttpMethod.GET,"/api/cards/user-cards/{id}").authenticated()
-                        .requestMatchers(HttpMethod.PUT,"/api/cards/{id}").authenticated()
-                        .requestMatchers(HttpMethod.DELETE,"/api/cards/{id}").authenticated()
-
-                        .requestMatchers(HttpMethod.GET,"/api/cards").hasAuthority("ADMIN")
-                        .requestMatchers("/api/cards/**").hasAuthority("ADMIN")
-                        .requestMatchers(HttpMethod.GET,"/api/users").hasAuthority("ADMIN")
-                        .requestMatchers("/api/users/**").hasAuthority("ADMIN")
+                        .requestMatchers("/actuator/prometheus").permitAll()
+                        .requestMatchers("/actuator/info").permitAll()
 
                         .anyRequest().authenticated()
                 )
